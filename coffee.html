@@ -25,7 +25,13 @@
     </div>
     <section class="wrap menu" id="menu">
       <div class="heading"><div><span class="eyebrow">Из нашей кухни</span><h2>Меню кофейни</h2></div>
-        <div class="filters" aria-label="Категории меню" hidden><button data-filter="all" aria-pressed="true">Всё</button><button data-filter="coffee" aria-pressed="false">Кофе</button><button data-filter="bakery" aria-pressed="false">Из печи</button><button data-filter="breakfast" aria-pressed="false">Завтраки</button></div>
+        <div class="filters" role="group" aria-label="Категории меню" hidden>
+          <button data-filter="all" aria-pressed="true">Всё</button>
+          <button data-filter="coffee" aria-pressed="false">Кофе</button>
+          <button data-filter="bakery" aria-pressed="false">Из печи</button>
+          <button data-filter="breakfast" aria-pressed="false">Завтраки</button>
+          <button data-filter="dessert" aria-pressed="false">Десерты</button>
+        </div>
       </div>
       <div class="catalog">
         <article data-kind="coffee"><img src="courtyard-cappuccino.webp" alt="Капучино с узором на пенке" loading="lazy"><div><small>250 мл</small><h3>Капучино</h3><p>Двойной эспрессо и плотная молочная пена.</p><strong>240 ₽</strong></div></article>
@@ -34,6 +40,30 @@
         <article data-kind="coffee"><img src="courtyard-filter.webp" alt="Чашка чёрного кофе среди молочных напитков" loading="lazy"><div><small>250 мл</small><h3>Фильтр дня</h3><p>Чёрный кофе на зерне недели. Спросите бариста о сорте.</p><strong>190 ₽</strong></div></article>
         <article data-kind="bakery"><img src="courtyard-bun.webp" alt="Спиральные булочки с корицей" loading="lazy"><div><small>95 г</small><h3>Улитка с корицей</h3><p>Мягкая сдоба с корицей и тростниковым сахаром.</p><strong>160 ₽</strong></div></article>
         <article data-kind="coffee"><img src="courtyard-latte.webp" alt="Бариста вливает молоко в эспрессо" loading="lazy"><div><small>350 мл</small><h3>Латте</h3><p>Большая чашка с тёплым молоком и тонким слоем пены.</p><strong>280 ₽</strong></div></article>
+        <article data-kind="breakfast">
+          <img src="courtyard-pancakes.webp" alt="Стопка панкейков с черникой и бананом" loading="lazy">
+          <div><small>230 г</small><h3>Ягодные панкейки</h3><p>Три пышных панкейка с черникой, бананом и кленовым сиропом.</p><strong>420 ₽</strong></div>
+        </article>
+        <article data-kind="coffee">
+          <img src="courtyard-iced.webp" alt="Молоко смешивается с кофе в стакане со льдом" loading="lazy">
+          <div><small>350 мл</small><h3>Айс-латте</h3><p>Двойной эспрессо поверх холодного молока и кубиков льда.</p><strong>290 ₽</strong></div>
+        </article>
+        <article data-kind="dessert">
+          <img src="courtyard-cheesecake.webp" alt="Кусочек чизкейка под слоем тёмных ягод" loading="lazy">
+          <div><small>145 г</small><h3>Черничный чизкейк</h3><p>Сливочный сыр на песочной основе под слоем черничного конфитюра.</p><strong>340 ₽</strong></div>
+        </article>
+        <article data-kind="bakery">
+          <img src="courtyard-muffin.webp" alt="Золотистые маффины с черникой" loading="lazy">
+          <div><small>100 г</small><h3>Маффин с черникой</h3><p>Рассыпчатая верхушка, мягкое ванильное тесто и целые ягоды внутри.</p><strong>190 ₽</strong></div>
+        </article>
+        <article data-kind="breakfast">
+          <img src="courtyard-waffles.webp" alt="Две золотистые вафли на тарелке рядом с голубикой" loading="lazy">
+          <div><small>190 г</small><h3>Бельгийские вафли</h3><p>Печём до хрустящей корочки. Подаём с голубикой и сиропом отдельно.</p><strong>350 ₽</strong></div>
+        </article>
+        <article data-kind="dessert">
+          <img src="courtyard-cookies.webp" alt="Печенье с крупными кусочками шоколада" loading="lazy">
+          <div><small>75 г</small><h3>Шоколадный кукис</h3><p>Мягкая середина, подрумяненные края и кусочки тёмного шоколада.</p><strong>150 ₽</strong></div>
+        </article>
       </div>
     </section>
     <section id="route" class="location wrap"><div><span class="eyebrow">Вход со двора</span><h2>За сквером,<br>слева от арки.</h2><p>От остановки пройдите вдоль сквера до арки. Поверните налево — у входа зелёный козырёк.</p></div>
