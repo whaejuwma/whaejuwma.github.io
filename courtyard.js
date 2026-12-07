@@ -1,21 +1,37 @@
 const cards = [...document.querySelectorAll(".catalog article")];
-const filters = document.querySelector(".filters");
+const categoryNav = document.querySelector(".categories");
+const categoryLinks = [...categoryNav.querySelectorAll("a")];
+const sections = categoryLinks.map(link => document.getElementById(link.hash.slice(1)));
+const mobileMenu = matchMedia("(max-width: 800px)");
 const cart = document.querySelector("#cart");
 const openOrder = document.querySelector("#open-order");
 const quantities = new Map();
 
-filters.hidden = false;
 openOrder.hidden = false;
-for (const filter of filters.querySelectorAll("button")) {
-  filter.onclick = () => {
-    for (const button of filters.querySelectorAll("button")) {
-      button.setAttribute("aria-pressed", String(button === filter));
-    }
-    for (const card of cards) {
-      card.hidden = filter.dataset.filter !== "all" && card.dataset.kind !== filter.dataset.filter;
-    }
-  };
+let activeLink;
+let frame = 0;
+function syncCategory() {
+  frame = 0;
+  const marker = mobileMenu.matches ? categoryNav.offsetHeight + 20 : 32;
+  const section = sections.findLast(section => section.getBoundingClientRect().top <= marker) || sections[0];
+  const link = categoryLinks[sections.indexOf(section)];
+  if (link === activeLink) return;
+  activeLink?.removeAttribute("aria-current");
+  activeLink = link;
+  link.setAttribute("aria-current", "location");
+  if (mobileMenu.matches) {
+    const strip = link.parentElement;
+    const offset = link.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    strip.scrollLeft += offset - (strip.clientWidth - link.offsetWidth) / 2;
+  }
 }
+function scheduleSync() {
+  if (!frame) frame = requestAnimationFrame(syncCategory);
+}
+window.addEventListener("scroll", scheduleSync, { passive: true });
+window.addEventListener("resize", scheduleSync);
+window.addEventListener("pageshow", scheduleSync);
+syncCategory();
 
 function updateOrder() {
   const items = document.querySelector("#items");

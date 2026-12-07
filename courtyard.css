@@ -24,6 +24,17 @@ h1 em { color:#f0d7a3 }
 .intro p,.location p { max-width:39ch }
 .cta { display:inline-flex; gap:25px; padding:12px 22px; background:#f6e8c8; color:var(--ink); margin-top:10px; border:none }
 .menu { padding-block:clamp(45px,6vw,80px) }
+.menu-layout { display:grid; grid-template-columns:clamp(175px,17vw,224px) minmax(0,1fr); gap:clamp(22px,3vw,48px); align-items:start }
+.categories { position:sticky; top:14px; display:block; min-width:0; z-index:2; padding:16px 0; background:var(--paper) }
+.categories .eyebrow { padding-left:14px }
+.category-links { display:grid; gap:4px; margin-top:12px }
+.category-links a { text-decoration:none; padding:9px 14px; border-radius:12px; font-weight:600 }
+.category-links a:hover { background:#e9efdf }
+.category-links a[aria-current] { background:var(--ink); color:white }
+.menu-group { scroll-margin-top:24px; padding-bottom:40px }
+.menu-group h2 { font:700 clamp(24px,3vw,38px)/1.2 system-ui,sans-serif; margin:0 0 16px; letter-spacing:-.04em }
+.menu-group h2 small { font:500 .5em system-ui,sans-serif; vertical-align:super }
+.menu-group h3 { font:650 clamp(18px,1.8vw,25px)/1.14 system-ui,sans-serif }
 .heading { justify-content:space-between; flex-wrap:wrap; margin-bottom:26px }
 h2 { font-size:clamp(36px,4.6vw,66px); letter-spacing:-.045em; margin-top:9px }
 .filters { flex-wrap:wrap; gap:5px }
@@ -49,3 +60,17 @@ dialog h2 { font-size:38px; margin-bottom:20px }
 #total { font-weight:700 }
 @media(max-width:800px){ .catalog { grid-template-columns:repeat(2,minmax(0,1fr)) } .location { grid-template-columns:1fr } }
 @media(max-width:560px){ .mast { flex-wrap:wrap; gap:8px; padding:12px 0 } nav { order:3; width:100%; font-size:.9rem } .catalog { grid-template-columns:1fr } .hero::after { background:linear-gradient(90deg,#102219ef,#10221965) } .filters button { padding:8px 13px } }
+@media(max-width:800px){
+  .menu-layout { display:block }
+  .categories { top:0; padding:8px 0; border-bottom:1px solid var(--line); margin-bottom:16px }
+  .categories .eyebrow { display:none }
+  .category-links { display:flex; overflow-x:auto; margin:0; scrollbar-width:thin }
+  .category-links a { flex:none; white-space:nowrap; padding:9px 12px }
+  .menu-group { scroll-margin-top:70px }
+}
+@media(min-width:380px) and (max-width:560px){
+  .catalog { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+  .catalog article>div { padding:12px }
+  .catalog p { font-size:.83rem }
+  .add { right:8px; bottom:8px; width:36px; height:36px }
+}
