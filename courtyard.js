@@ -2,25 +2,23 @@ const cards = [...document.querySelectorAll(".catalog article")];
 const categoryNav = document.querySelector(".categories");
 const categoryLinks = [...categoryNav.querySelectorAll("a")];
 const sections = categoryLinks.map(link => document.getElementById(link.hash.slice(1)));
-const mobileMenu = matchMedia("(max-width: 800px)");
 const cart = document.querySelector("#cart");
 const openOrder = document.querySelector("#open-order");
 const quantities = new Map();
 
-openOrder.hidden = false;
 let activeLink;
 let frame = 0;
 function syncCategory() {
   frame = 0;
-  const marker = mobileMenu.matches ? categoryNav.offsetHeight + 20 : 32;
+  const marker = categoryNav.offsetHeight + 20;
   const section = sections.findLast(section => section.getBoundingClientRect().top <= marker) || sections[0];
   const link = categoryLinks[sections.indexOf(section)];
   if (link === activeLink) return;
   activeLink?.removeAttribute("aria-current");
   activeLink = link;
   link.setAttribute("aria-current", "location");
-  if (mobileMenu.matches) {
-    const strip = link.parentElement;
+  const strip = link.parentElement;
+  if (strip.scrollWidth > strip.clientWidth) {
     const offset = link.getBoundingClientRect().left - strip.getBoundingClientRect().left;
     strip.scrollLeft += offset - (strip.clientWidth - link.offsetWidth) / 2;
   }
@@ -58,6 +56,9 @@ function updateOrder() {
     items.append(row);
   }
   document.querySelector("#count").textContent = count;
+  document.querySelector("#cart-price").textContent = `${total} ₽`;
+  openOrder.hidden = count === 0;
+  if (!count && cart.open) cart.close();
   document.querySelector("#total").textContent = count ? `Итого: ${total} ₽` : "Пока пусто. Выберите что-нибудь из меню.";
 }
 

@@ -5,14 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183c32">
   <title>Тихий двор — кофейня и пекарня</title>
-  <link rel="stylesheet" href="courtyard.css">
-  <script defer src="courtyard.js"></script>
+  <link rel="stylesheet" href="courtyard.css?v=cart-bar">
+  <script defer src="courtyard.js?v=cart-bar"></script>
 </head>
 <body>
   <header class="mast wrap">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true">тд.</span> Тихий двор</a>
     <nav aria-label="Основная навигация"><a href="#menu">Меню</a><a href="#route">Как найти</a></nav>
-    <button class="order" id="open-order" hidden>Мой заказ · <span id="count">0</span></button>
   </header>
   <main id="top">
     <div class="hero wrap">
@@ -27,7 +26,6 @@
       <div class="heading"><div><span class="eyebrow">Из нашей кухни</span><h2>Меню кофейни</h2></div></div>
       <div class="menu-layout">
         <nav class="categories" aria-label="Разделы меню">
-          <span class="eyebrow">Категории</span>
           <div class="category-links">
             <a href="#breakfast">Завтраки</a>
             <a href="#hot">Горячие напитки</a>
@@ -149,6 +147,9 @@
     </section>
   </main>
   <footer class="wrap"><a href="index.html">← Портфолио Аяза</a><span>Демо-проект · Заведение и маршрут вымышлены</span></footer>
-  <dialog id="cart"><button id="close-order" aria-label="Закрыть заказ">×</button><span class="eyebrow">Предпросмотр</span><h2>Мой заказ</h2><div id="items"></div><p id="total"></p><small>Это демо: заказ не отправляется, оплата не требуется.</small></dialog>
+  <button class="order" id="open-order" aria-haspopup="dialog" aria-controls="cart" hidden>
+    <span>Корзина <span id="count">0</span></span><strong id="cart-price"></strong>
+  </button>
+  <dialog id="cart" aria-labelledby="cart-title"><button id="close-order" aria-label="Закрыть корзину">×</button><span class="eyebrow">Ваш выбор</span><h2 id="cart-title">Корзина</h2><div id="items"></div><p id="total"></p><small>Это демо: заказ не отправляется, оплата не требуется.</small></dialog>
 </body>
 </html>
