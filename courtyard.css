@@ -1,0 +1,51 @@
+* { box-sizing: border-box }
+[hidden] { display:none !important }
+:root { --ink:#1d342a; --paper:#faf8f2; --line:#d8dacd; --serif:Georgia,"Times New Roman",serif }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.5 system-ui,sans-serif }
+a { color:inherit }
+button { font:inherit; cursor:pointer; color:inherit }
+:focus-visible { outline:3px solid #ca692e; outline-offset:3px }
+.wrap { width:min(1280px,94%); margin-inline:auto }
+.mast,nav,.brand,.heading,footer,.filters { display:flex; align-items:center; gap:20px }
+.mast { min-height:82px; justify-content:space-between }
+.mast a,.cta { text-decoration:none }
+.brand { gap:10px; font: bold clamp(20px,3vw,30px) var(--serif) }
+.mark { background:var(--ink); color:#f8eed3; padding:7px 10px 10px; border-radius:50% 50% 12% 12%; font-style:italic }
+.order,.cta,.filters button { border-radius:32px; border:1px solid var(--line); padding:9px 18px; background:transparent }
+.order,.filters [aria-pressed=true] { background:var(--ink); color:white; border-color:var(--ink) }
+.hero { position:relative; overflow:hidden; border-radius:22px; background:#182d25; isolation:isolate; color:white }
+.hero img,.hero::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2 }
+.hero::after { content:""; z-index:-1; background:linear-gradient(90deg,rgba(8,24,17,.94),rgba(8,24,17,.65) 43%,rgba(8,24,17,.08) 80%) }
+.intro { padding:clamp(50px,7vw,100px) clamp(22px,6vw,86px) }
+.eyebrow { font-size:.72rem; text-transform:uppercase; letter-spacing:.16em; font-weight:750 }
+h1,h2,h3 { font-family:var(--serif); font-weight:normal; line-height:1.04; margin:0 }
+h1 { margin:20px 0; font-size:clamp(56px,8vw,114px); letter-spacing:-.055em }
+h1 em { color:#f0d7a3 }
+.intro p,.location p { max-width:39ch }
+.cta { display:inline-flex; gap:25px; padding:12px 22px; background:#f6e8c8; color:var(--ink); margin-top:10px; border:none }
+.menu { padding-block:clamp(45px,6vw,80px) }
+.heading { justify-content:space-between; flex-wrap:wrap; margin-bottom:26px }
+h2 { font-size:clamp(36px,4.6vw,66px); letter-spacing:-.045em; margin-top:9px }
+.filters { flex-wrap:wrap; gap:5px }
+.catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 20px }
+.catalog article { display:flex; flex-direction:column; background:#fff; border:1px solid #e4e3d8; border-radius:17px; overflow:hidden }
+.catalog img { width:100%; aspect-ratio:1.65; object-fit:cover }
+.catalog article>div { position:relative; padding:18px 22px 22px; display:flex; flex-direction:column; flex:1 }
+small,.catalog p { color:#516052 }
+h3 { font-size:clamp(24px,2.4vw,36px); margin-top:5px }
+.catalog p { margin:10px 0 20px; font-size:.94rem }
+.catalog strong { margin-top:auto; font-size:1.18rem; padding:5px 0 }
+.add { position:absolute; right:18px; bottom:17px; border:0; border-radius:50%; width:40px; height:40px; background:#e9efdf; font-size:24px }
+.add:hover { background:#cedebf }
+.location { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; padding:clamp(23px,5vw,68px); background:#193d32; color:#fff9e9; border-radius:22px }
+.location svg { width:100%; border-radius:14px }
+footer { justify-content:space-between; padding-block:32px; font-size:.84rem; flex-wrap:wrap }
+dialog { width:min(460px,92vw); max-height:85vh; padding:30px; border:none; border-radius:20px; color:var(--ink); background:var(--paper) }
+dialog::backdrop { background:#10251caa }
+dialog h2 { font-size:38px; margin-bottom:20px }
+#close-order { float:right; border:0; background:none; font-size:26px }
+.item { display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid var(--line); padding:10px 0 }
+.item button { border:1px solid var(--line); border-radius:50%; background:white; min-width:36px; min-height:36px }
+#total { font-weight:700 }
+@media(max-width:800px){ .catalog { grid-template-columns:repeat(2,minmax(0,1fr)) } .location { grid-template-columns:1fr } }
+@media(max-width:560px){ .mast { flex-wrap:wrap; gap:8px; padding:12px 0 } nav { order:3; width:100%; font-size:.9rem } .catalog { grid-template-columns:1fr } .hero::after { background:linear-gradient(90deg,#102219ef,#10221965) } .filters button { padding:8px 13px } }

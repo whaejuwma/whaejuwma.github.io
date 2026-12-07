@@ -1,9 +1,46 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Тихий двор — меню и вход</title><link rel="stylesheet" href="style.css">
-<main><nav><a href="index.html">← Портфолио Аяза</a></nav><header><span class="label">Демо / Районная кофейня</span><h1>Тихий двор</h1><p>Кофе и свежая выпечка у сквера. <a href="#route">Как найти вход ↓</a></p></header>
-<div class="grid"><article><h2>Кофе</h2><dl><div><dt>Фильтр · 250 мл</dt><dd>190 ₽</dd></div><div><dt>Капучино · 250 мл</dt><dd>240 ₽</dd></div><div><dt>Латте · 350 мл</dt><dd>280 ₽</dd></div></dl></article>
-<article><h2>Из печи</h2><dl><div><dt>Слойка с вишней</dt><dd>170 ₽</dd></div><div><dt>Круассан</dt><dd>180 ₽</dd></div><div><dt>Булочка с корицей</dt><dd>160 ₽</dd></div></dl></article></div>
-<section id="route"><h2>Как пройти</h2><p>От остановки пройдите прямо вдоль сквера до арки. За аркой поверните налево — вход под зелёным козырьком.</p>
-<svg viewBox="0 0 400 180" role="img" aria-label="Условная схема: от остановки направо по рисунку до арки, затем вверх ко входу"><rect width="400" height="180" rx="14" fill="#e5ebdf"/><path d="M40 130H295V55" fill="none" stroke="#286149" stroke-width="5" stroke-dasharray="8 5"/><circle cx="40" cy="130" r="7" fill="#286149"/><path d="m285 65 10-14 10 14" fill="none" stroke="#286149" stroke-width="4"/><g fill="#203c30" font-size="16"><text x="18" y="160">Остановка</text><text x="130" y="106">Сквер</text><text x="308" y="132">Арка</text><text x="270" y="38">Вход</text></g></svg>
-<p><small>Демонстрационный адрес и маршрут. Цены приведены для примера.</small></p></section></main></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <title>Тихий двор — кофейня и пекарня</title>
+  <link rel="stylesheet" href="courtyard.css">
+  <script defer src="courtyard.js"></script>
+</head>
+<body>
+  <header class="mast wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">тд.</span> Тихий двор</a>
+    <nav aria-label="Основная навигация"><a href="#menu">Меню</a><a href="#route">Как найти</a></nav>
+    <button class="order" id="open-order" hidden>Мой заказ · <span id="count">0</span></button>
+  </header>
+  <main id="top">
+    <div class="hero wrap">
+      <img src="courtyard-hero.webp" alt="Бариста заваривает кофе через бумажный фильтр" fetchpriority="high" width="1600" height="920">
+      <div class="intro"><span class="eyebrow">Кофейня &amp; пекарня</span>
+        <h1>Утро в<br><em>Тихом дворе.</em></h1>
+        <p>Пока во дворе тихо, мы уже мелем зерно и достаём первую выпечку из печи.</p>
+        <a class="cta" href="#menu">Смотреть меню <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <section class="wrap menu" id="menu">
+      <div class="heading"><div><span class="eyebrow">Из нашей кухни</span><h2>Меню кофейни</h2></div>
+        <div class="filters" aria-label="Категории меню" hidden><button data-filter="all" aria-pressed="true">Всё</button><button data-filter="coffee" aria-pressed="false">Кофе</button><button data-filter="bakery" aria-pressed="false">Из печи</button><button data-filter="breakfast" aria-pressed="false">Завтраки</button></div>
+      </div>
+      <div class="catalog">
+        <article data-kind="coffee"><img src="courtyard-cappuccino.webp" alt="Капучино с узором на пенке" loading="lazy"><div><small>250 мл</small><h3>Капучино</h3><p>Двойной эспрессо и плотная молочная пена.</p><strong>240 ₽</strong></div></article>
+        <article data-kind="bakery"><img src="courtyard-croissant.webp" alt="Золотистый круассан" loading="lazy"><div><small>80 г</small><h3>Сливочный круассан</h3><p>Слоёное тесто на сливочном масле, без начинки.</p><strong>180 ₽</strong></div></article>
+        <article data-kind="breakfast"><img src="courtyard-toast.webp" alt="Тост с авокадо и яйцом" loading="lazy"><div><small>210 г</small><h3>Зелёный тост</h3><p>Хрустящий хлеб, авокадо и яйцо с мягким желтком.</p><strong>390 ₽</strong></div></article>
+        <article data-kind="coffee"><img src="courtyard-filter.webp" alt="Чашка чёрного кофе среди молочных напитков" loading="lazy"><div><small>250 мл</small><h3>Фильтр дня</h3><p>Чёрный кофе на зерне недели. Спросите бариста о сорте.</p><strong>190 ₽</strong></div></article>
+        <article data-kind="bakery"><img src="courtyard-bun.webp" alt="Спиральные булочки с корицей" loading="lazy"><div><small>95 г</small><h3>Улитка с корицей</h3><p>Мягкая сдоба с корицей и тростниковым сахаром.</p><strong>160 ₽</strong></div></article>
+        <article data-kind="coffee"><img src="courtyard-latte.webp" alt="Бариста вливает молоко в эспрессо" loading="lazy"><div><small>350 мл</small><h3>Латте</h3><p>Большая чашка с тёплым молоком и тонким слоем пены.</p><strong>280 ₽</strong></div></article>
+      </div>
+    </section>
+    <section id="route" class="location wrap"><div><span class="eyebrow">Вход со двора</span><h2>За сквером,<br>слева от арки.</h2><p>От остановки пройдите вдоль сквера до арки. Поверните налево — у входа зелёный козырёк.</p></div>
+      <svg viewBox="0 0 430 245" role="img" aria-label="Схема: от остановки вдоль сквера до арки, затем налево ко входу"><rect width="430" height="245" fill="#ede7d7"/><path d="M-20 174L450 174M302 -10V255" stroke="#fffaf0" stroke-width="37"/><rect x="28" y="24" width="214" height="110" rx="45" fill="#ced4ac"/><g fill="#e1cfb7"><rect x="337" y="20" width="80" height="105"/><rect x="42" y="209" width="201" height="36"/></g><path d="M52 174H301V73" fill="none" stroke="#276650" stroke-width="4" stroke-dasharray="6 5"/><circle cx="52" cy="174" r="6" fill="#276650"/><circle cx="301" cy="64" r="12" fill="#234f40"/><g fill="#273c31" font-family="system-ui,sans-serif" font-size="15"><text x="99" y="85">Сквер</text><text x="24" y="155">Остановка</text><text x="318" y="162">Арка</text><text x="254" y="36">Кофейня</text></g></svg>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Портфолио Аяза</a><span>Демо-проект · Заведение и маршрут вымышлены</span></footer>
+  <dialog id="cart"><button id="close-order" aria-label="Закрыть заказ">×</button><span class="eyebrow">Предпросмотр</span><h2>Мой заказ</h2><div id="items"></div><p id="total"></p><small>Это демо: заказ не отправляется, оплата не требуется.</small></dialog>
+</body>
+</html>
