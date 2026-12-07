@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 385">
+  <defs>
+    <pattern id="brick" width="32" height="16" patternUnits="userSpaceOnUse">
+      <rect width="32" height="16" fill="#c98d71"/>
+      <path d="M0 0h32M0 8h32M8 0v8m16 0v8" fill="none" stroke="#e4b89b" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="awning" width="22" height="20" patternUnits="userSpaceOnUse" patternTransform="skewX(-12)">
+      <rect width="22" height="20" fill="#285440"/><rect width="10" height="20" fill="#aec29a"/>
+    </pattern>
+    <g id="window">
+      <path d="M0 0h58v67H0z" fill="#789789" stroke="#f6ddbb" stroke-width="5"/>
+      <path d="M29 0v67M0 23h58" stroke="#efd6b1" stroke-width="4"/>
+      <path d="M-5 68h68" stroke="#ac775b" stroke-width="6"/>
+    </g>
+  </defs>
+  <rect width="560" height="385" fill="#eadac2"/>
+  <path d="M0 28L347 0v327H0" fill="#ebcba3"/>
+  <path d="M0 115l349-11v8L0 124z" fill="#b3896a"/>
+  <use href="#window" x="30" y="34"/><use href="#window" x="132" y="29"/><use href="#window" x="235" y="24"/>
+  <rect x="348" width="212" height="327" fill="url(#brick)"/>
+  <path d="M380 327V194a70 70 0 01140 0v133" fill="#846551" stroke="#dfae8f" stroke-width="10"/>
+  <path d="M405 327V209a57 57 0 01114 0v118" fill="#657463"/>
+  <path d="M429 327v-98a44 44 0 0188 0v98" fill="#c8cba7"/>
+  <path d="M0 301l352-4 208 38v50H0z" fill="#d5bc9b"/>
+  <path d="M30 385l162-83m132 83l38-84m142 84l-57-61M0 351l560 11" fill="none" stroke="#b89f81" stroke-width="2"/>
+  <rect x="32" y="168" width="274" height="139" rx="3" fill="#345849"/>
+  <g fill="#839d88" stroke="#e2c99e" stroke-width="4">
+    <rect x="43" y="181" width="67" height="108"/><rect x="118" y="181" width="67" height="108"/>
+    <rect x="203" y="180" width="91" height="120"/>
+  </g>
+  <path d="M214 206h69v58h-69z" fill="#577669"/>
+  <path d="M279 271v13" stroke="#f6d692" stroke-width="3"/>
+  <path d="M25 181l16-40h251l23 40z" fill="url(#awning)"/>
+  <path d="M25 181h290v10q-8 9-16 0-9 9-18 0-9 9-18 0-9 9-18 0-9 9-18 0-9 9-18 0-9 9-18 0-9 9-18 0-9 9-18 0-9 9-18 0-9 9-18 0-9 9-18 0-9 9-18 0-9 9-18 0-9 9-18 0-9 9-22 0z" fill="#31593e"/>
+  <rect x="91" y="117" width="149" height="24" rx="2" fill="#29503d"/>
+  <text x="165" y="134" text-anchor="middle" fill="#fff1d2" font-family="Georgia,serif" font-size="15" letter-spacing="2">ТИХИЙ ДВОР</text>
+  <path d="M73 292h49m-25 0v25m-13 1h26" stroke="#604f40" stroke-width="4"/>
+  <path d="M90 283h12v8H90z" fill="#fff1ce"/><path d="M102 284q9-2 2 5" fill="none" stroke="#fff1ce" stroke-width="2"/>
+  <path d="M317 283h32l-5 28h-22z" fill="#b57151"/>
+  <g fill="#47694c"><ellipse cx="333" cy="266" rx="11" ry="23"/><ellipse cx="323" cy="271" rx="7" ry="16" transform="rotate(-29 323 271)"/><ellipse cx="343" cy="268" rx="6" ry="19" transform="rotate(25 343 268)"/></g>
+</svg>

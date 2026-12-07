@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183c32">
   <title>Тихий двор — кофейня и пекарня</title>
-  <link rel="stylesheet" href="courtyard.css?v=cart-bar">
+  <link rel="stylesheet" href="courtyard.css?v=courtyard-visit">
   <script defer src="courtyard.js?v=cart-bar"></script>
 </head>
 <body>
   <header class="mast wrap">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true">тд.</span> Тихий двор</a>
-    <nav aria-label="Основная навигация"><a href="#menu">Меню</a><a href="#route">Как найти</a></nav>
+    <nav aria-label="Основная навигация"><a href="#menu">Меню</a><a href="#route">В гости</a></nav>
   </header>
   <main id="top">
     <div class="hero wrap">
@@ -142,8 +142,22 @@
         </div>
       </div>
     </section>
-    <section id="route" class="location wrap"><div><span class="eyebrow">Вход со двора</span><h2>За сквером,<br>слева от арки.</h2><p>От остановки пройдите вдоль сквера до арки. Поверните налево — у входа зелёный козырёк.</p></div>
+    <section id="route" class="visit wrap" aria-labelledby="visit-title">
+      <figure class="postcard">
+        <img src="courtyard-facade.svg" alt="Вход в кофейню: зелёный полосатый козырёк и большие окна слева от кирпичной арки." width="560" height="385" loading="lazy">
+        <figcaption><span>Тихий двор</span><span>Вид со двора · № 01</span></figcaption>
+      </figure>
+      <div class="visit-copy">
+        <span class="eyebrow">В гости пешком</span>
+        <h2 id="visit-title">Ищите зелёный <em>козырёк.</em></h2>
+        <ol class="walk">
+          <li><b>От остановки — вдоль сквера.</b><br>Идите по тротуару, оставляя деревья слева.</li>
+          <li><b>Через кирпичную арку — во двор.</b><br>Сразу поверните налево. Дверь под полосатым козырьком — наша.</li>
+        </ol>
+        <details class="walk-map"><summary>Схема от остановки</summary>
       <svg viewBox="0 0 430 245" role="img" aria-label="Схема: от остановки вдоль сквера до арки, затем налево ко входу"><rect width="430" height="245" fill="#ede7d7"/><path d="M-20 174L450 174M302 -10V255" stroke="#fffaf0" stroke-width="37"/><rect x="28" y="24" width="214" height="110" rx="45" fill="#ced4ac"/><g fill="#e1cfb7"><rect x="337" y="20" width="80" height="105"/><rect x="42" y="209" width="201" height="36"/></g><path d="M52 174H301V73" fill="none" stroke="#276650" stroke-width="4" stroke-dasharray="6 5"/><circle cx="52" cy="174" r="6" fill="#276650"/><circle cx="301" cy="64" r="12" fill="#234f40"/><g fill="#273c31" font-family="system-ui,sans-serif" font-size="15"><text x="99" y="85">Сквер</text><text x="24" y="155">Остановка</text><text x="318" y="162">Арка</text><text x="254" y="36">Кофейня</text></g></svg>
+        </details>
+      </div>
     </section>
   </main>
   <footer class="wrap"><a href="index.html">← Портфолио Аяза</a><span>Демо-проект · Заведение и маршрут вымышлены</span></footer>
